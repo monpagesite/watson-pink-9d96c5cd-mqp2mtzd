@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Color Palette */
+  --color-primary: #D4735E;
+  --color-secondary: #8B9D83;
+  --color-accent: #C9654F;
+  --color-background: #FAF7F2;
+  --color-surface: #F0EBE3;
+  --color-text: #2D2416;
+  --color-text-muted: #6B5D4F;
+  --color-border: #E5DFD4;
+  --color-white: #FFFFFF;
+  --color-success: #7A9B76;
+  
+  /* Shadows */
+  --shadow-button: 0 4px 0 #B85A47;
+  --shadow-button-active: 0 2px 0 #B85A47;
+}
+
+@layer base {
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Nunito', sans-serif;
+  }
+
+  /* Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+}
+
+@layer utilities {
+  /* Reveal animation utility */
+  [data-reveal-item] {
+    transition-property: opacity, transform;
+    transition-timing-function: ease-out;
+  }
+
+  [data-reveal-item][data-reveal="true"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Mobile menu fade-in animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Custom scrollbar for webkit browsers */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent);
+  }
+}
+
+/* Focus visible styles for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
